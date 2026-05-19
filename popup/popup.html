@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆瓣一起看</title>
+<style>
+  :root {
+    --bg:      oklch(98% 0.005 250);
+    --surface: oklch(100% 0 0);
+    --fg:      oklch(22% 0.02 240);
+    --muted:   oklch(50% 0.018 240);
+    --border:  oklch(90% 0.008 240);
+    --accent:  oklch(58% 0.16 145);
+    --font-display: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-body:    -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+</style>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="popup">
+  <header>
+    <img class="logo" src="../icons/icon32.png" alt="logo">
+    <h1>豆瓣一起看</h1>
+  </header>
+
+  <main>
+    <!-- Setup -->
+    <section class="setup" id="setup">
+      <div class="setup-header">
+        <h2>对比你和朋友的电影列表</h2>
+        <p class="desc">输入两个豆瓣账号，插件会自动抓取「想看」「看过」「在看」三个列表，找出你们的共同兴趣。</p>
+      </div>
+
+      <div class="alert error" id="alertBox">
+        <span class="icon">!</span>
+        <span id="alertText"></span>
+      </div>
+
+      <div class="field">
+        <label for="me">我的豆瓣账号</label>
+        <div class="input-wrap">
+          <input id="me" type="text" placeholder="支持完整 URL 或 ID" autocomplete="off">
+          <button class="input-clear" id="clearMeBtn" type="button" aria-label="清空我的豆瓣账号" hidden>×</button>
+        </div>
+        <div class="hint">直接粘贴主页链接即可，例如 <code>https://www.douban.com/people/your-id/</code></div>
+      </div>
+
+      <div class="field">
+        <label for="friend">朋友的豆瓣账号</label>
+        <div class="input-wrap">
+          <input id="friend" type="text" placeholder="支持完整 URL 或 ID" autocomplete="off">
+          <button class="input-clear" id="clearFriendBtn" type="button" aria-label="清空朋友的豆瓣账号" hidden>×</button>
+        </div>
+        <div class="hint">对方主页需为公开状态。</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="compareBtn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnText">开始对比</span>
+        </button>
+      </div>
+
+      <div class="cache-panel" id="cachePanel" hidden></div>
+
+      <div class="history" id="historyBox">
+        <div class="history-header">
+          <button class="history-toggle" id="historyToggleBtn" type="button" aria-expanded="false">
+            <span>对比历史</span>
+            <span class="history-chevron" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <div class="history-content" id="historyContent" hidden>
+          <div class="history-tools">
+            <button class="btn-text" id="downloadRawDataBtn">下载原始数据</button>
+            <button class="btn-text" id="clearHistoryBtn">清除历史</button>
+          </div>
+          <div id="historyList">
+            <div class="history-empty">无对比历史</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results">
+      <div class="result-actions">
+        <button class="back" id="backBtn" type="button">&#8592; 返回</button>
+        <button class="download-btn" id="downloadBtn" type="button">下载</button>
+      </div>
+      <div class="result-header" id="resultHeader"></div>
+      <div class="tabs">
+        <button class="tab active" data-list="want">共同想看 <span class="count" id="c-want">0</span></button>
+        <button class="tab" data-list="watching">共同在看 <span class="count" id="c-watching">0</span></button>
+        <button class="tab" data-list="liked">都喜欢 <span class="count" id="c-liked">0</span></button>
+      </div>
+
+      <div class="list active" id="list-want">
+        <div class="empty">暂无共同想看的电影</div>
+      </div>
+
+      <div class="list" id="list-watching">
+        <div class="empty">暂无共同在看的电影</div>
+      </div>
+
+      <div class="list" id="list-liked">
+        <div class="empty">暂无都喜欢的电影</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>豆瓣一起看</span>
+    <span id="status"></span>
+    <span class="author">by <a href="https://github.com/KaiyoungYu" target="_blank" rel="noreferrer">Kaiyoung</a></span>
+  </footer>
+</div>
+
+<script type="module" src="popup.js"></script>
+
+</body>
+</html>
